@@ -1,0 +1,20 @@
+sequenceDiagram
+ participant C as Браузер
+ participant G as Gin
+ participant S as Сервис доступа
+ participant P as PostgreSQL
+ C->>G: POST /api/auth/login
+ G->>S: Логин или почта и пароль
+ S->>P: Поиск аккаунта
+ P-->>S: Хеш, версия, блокировка
+ S->>S: Сравнить через bcrypt
+ alt Вход разрешён
+  S-->>G: JWT с uid, ver и exp
+  G-->>C: 200 и профиль
+  C->>G: Bearer JWT
+  G->>P: Проверить версию и роль
+  P-->>G: Действующий аккаунт
+  G-->>C: Разрешённые данные
+ else Неверные данные или блокировка
+  G-->>C: 401 или 403
+ end

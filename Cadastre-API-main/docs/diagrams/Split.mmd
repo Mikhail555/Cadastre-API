@@ -1,0 +1,21 @@
+sequenceDiagram
+ participant U as Регистратор
+ participant G as Gin и Middleware
+ participant S as Сервис участков
+ participant P as PostgreSQL
+ U->>G: ID исходника, номера, цены, площади и контуры
+ G->>S: Проверенный запрос
+ S->>P: BEGIN и проверка роли
+ S->>P: SELECT FOR UPDATE по ID
+ P-->>S: Статус, права, ограничения
+ S->>S: Проверить делимость и сумму площадей
+ S->>P: Записать операцию и архивировать источник
+ S->>P: Создать новые участки и связи
+ Note over P: Триггеры пишут историю
+ alt Все записи корректны
+  S->>P: COMMIT
+  G-->>U: 201 и ID результата
+ else Ошибка записи
+  S->>P: ROLLBACK
+  G-->>U: Ошибка без частичных изменений
+ end

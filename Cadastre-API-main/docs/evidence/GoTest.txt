@@ -1,0 +1,29 @@
+?   	cadastre/cmd/server	[no test files]
+?   	cadastre/frontend	[no test files]
+?   	cadastre/internal/config	[no test files]
+?   	cadastre/internal/database	[no test files]
+?   	cadastre/internal/dto	[no test files]
+?   	cadastre/internal/handlers	[no test files]
+?   	cadastre/internal/middleware	[no test files]
+?   	cadastre/internal/models	[no test files]
+?   	cadastre/internal/repository	[no test files]
+?   	cadastre/internal/routes	[no test files]
+=== RUN   TestPolygon
+--- PASS: TestPolygon (0.00s)
+=== RUN   TestPart
+--- PASS: TestPart (0.00s)
+=== RUN   TestInvalidTokens
+--- PASS: TestInvalidTokens (0.00s)
+=== RUN   TestCompatibility
+--- PASS: TestCompatibility (0.00s)
+PASS
+ok  	cadastre/internal/services	0.002s
+=== RUN   TestAPI
+    api_test.go:88: auth, RBAC, registration, blocking, logout
+    api_test.go:112: filters, privacy, CSV, GeoJSON, statistics
+    api_test.go:140: dictionaries, owners and plot CRUD
+    api_test.go:196: split, merge, database rollback, lineage, restore guard
+    api_test.go:232: concurrent attempts on one plot
+--- PASS: TestAPI (0.60s)
+PASS
+ok  	cadastre/tests	0.603s

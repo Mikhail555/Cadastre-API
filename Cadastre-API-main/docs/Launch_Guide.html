@@ -1,0 +1,159 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cadastre API • Запуск</title><style>*{box-sizing:border-box}body{margin:0;background:#f4f7f8;color:#163442;font:16px/1.6 'Segoe UI',Arial,sans-serif}main{max-width:1440px;margin:auto;display:grid;grid-template-columns:265px minmax(0,1fr);gap:35px;padding:0 3% 55px}nav{position:sticky;top:0;max-height:100vh;overflow:auto;padding:38px 0}nav a{display:block;padding:7px 9px;text-decoration:none;color:#40616d;font-size:14px;border-radius:6px}a{color:#006957}nav a:hover{background:#dbebe5}aside{font-weight:700;font-size:20px;color:#095d53;margin:0 0 15px 9px}article{min-width:0;padding:40px 4%;background:white}h1{font-size:38px;line-height:1.16;letter-spacing:-1.5px;margin:0 0 18px;color:#075e53}h1:not(:first-child),h2{margin-top:48px;padding-top:24px;border-top:1px solid #c8dfdc}h2{font-size:25px;line-height:1.3;letter-spacing:-.55px}h3{margin-top:28px}code{background:#edf4f2;border-radius:4px;color:#0a6454;padding:2px 4px;overflow-wrap:anywhere}pre{padding:15px;background:#112e37;border-radius:8px;white-space:pre-wrap}pre code{background:none;color:#f4f8fc}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;vertical-align:top;padding:10px 12px;border:1px solid #dce7e7;overflow-wrap:anywhere}td:first-child{font-weight:600;min-width:65px}th{background:#115b53;color:white}tr:nth-child(even){background:#f6f9fa}li{padding-bottom:10px}figure{margin:30px 0;padding:15px;border:1px solid #d5e5e4;border-radius:12px;text-align:center;cursor:zoom-in}figcaption{color:#526875;font-size:14px}img{width:100%;max-height:780px;object-fit:contain}dialog{border:0;padding:0;width:96vw;max-width:96vw;max-height:95vh;overflow:auto}dialog img{min-width:1450px;width:auto;max-height:none;display:block;margin:auto}dialog::backdrop{background:#173344ab}button{cursor:pointer;padding:10px 16px;background:#075e53;color:white;border:none;border-radius:6px;font-weight:600;margin:8px}dialog button{position:sticky;top:10px;left:10px;z-index:1}@media(max-width:920px){main{display:block;padding:0}nav{position:relative;max-height:230px;padding:16px}article{padding:22px 4%}h1{font-size:28px}}@media print{main{display:block;padding:0}body,article{background:white;padding:0;font-size:10pt}nav,dialog{display:none}h2,h3{break-after:avoid}table{font-size:9pt}th{background:#f0f4f4;color:#133}tr,figure{break-inside:avoid}td,th{padding:4px}figure img{max-height:185mm}.scroll{overflow:visible}}</style><main><nav><aside>Cadastre API</aside><a href="#s0">Cadastre API</a><a href="#s1">Быстрый запуск</a><a href="#s2">Адреса и вход</a><a href="#s3">Миграции и повторный запуск</a><a href="#s4">Сценарий демонстрации</a><a href="#s5">Swagger, Postman и автотесты</a><a href="#s6">Диагностика</a><button onclick="window.print()">Печать / PDF</button></nav><article><h1 id="s0">Cadastre API</h1>
+<p>Учебный реестр земельных участков Казахстана. Satbayev University, «Разработка веб-сервисов», 21 декабря 2026 года. Все аккаунты, номера, правообладатели, цены, документы и контуры вымышлены. Не вводите реальные персональные данные.</p>
+<h2 id="s1">Быстрый запуск</h2>
+<p>Распакуйте архив в отдельную папку. Откройте PowerShell там, где находятся <code>Setup.ps1</code> и <code>.env.example</code>. Работайте с одной из трёх сборок.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Сборка</th>
+<th>Что потребуется</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cadastre_API или Cadastre_API_Explained через Docker</td>
+<td>Docker Desktop с Linux-контейнерами и Compose v2. Go и PostgreSQL на компьютере не нужны</td>
+</tr>
+<tr>
+<td>Любой архив с исходниками без Docker</td>
+<td>Go 1.24.6 или новее и запущенный PostgreSQL 17</td>
+</tr>
+<tr>
+<td>Cadastre_Windows_x64</td>
+<td>64-разрядная Windows и PostgreSQL 17. Веб-интерфейс, Swagger, миграции и демоданные встроены в EXE</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Вариант A. Docker Compose</h3>
+<p>В папке исходного проекта выполните один раз первую команду, затем запустите контейнеры.</p>
+<pre><code class="language-powershell">powershell -NoProfile -ExecutionPolicy Bypass -File .\Setup.ps1 -Docker
+docker compose up --build
+</code></pre>
+<p>Скрипт создаёт локальный <code>.env</code> со случайными паролем БД и ключом JWT. Он не перезаписывает существующий файл. При первом запуске нужен интернет для образов и модулей Go. База запускается внутри Compose, порт БД наружу не публикуется. Дождитесь сообщения «Запуск Cadastre API».</p>
+<pre><code class="language-powershell">docker compose ps
+docker compose logs --tail 40 api
+docker compose down
+docker compose up
+</code></pre>
+<p>Команды диагностики и остановки выполняйте в другом окне из той же папки. Обычный <code>down</code> сохраняет том pgdata. Сохраните исходный .env рядом с проектом. Смена POSTGRES_PASSWORD в нём не меняет пароль уже созданного тома.</p>
+<h3>Вариант B. Существующий PostgreSQL и PowerShell</h3>
+<p>Для локального запуска используйте отдельную пустую базу в существующей установке PostgreSQL. Если она уже создана, переходите к настройке. В pgAdmin откройте Query Tool для служебной базы postgres и один раз выполните команду ниже. У пользователя приложения должны быть права создавать таблицы, функции, представления, индексы и триггеры в выбранной схеме.</p>
+<pre><code class="language-sql">CREATE DATABASE cadastre ENCODING 'UTF8';
+</code></pre>
+<p>Вместо pgAdmin можно использовать <code>psql -U postgres -h 127.0.0.1 -c "CREATE DATABASE cadastre ENCODING 'UTF8';"</code>. Не выполняйте команду второй раз.</p>
+<pre><code class="language-powershell">powershell -NoProfile -ExecutionPolicy Bypass -File .\Setup.ps1 -DbUser postgres -DbName cadastre -DbPort 5432
+</code></pre>
+<p>Введите пароль вашего пользователя PostgreSQL в скрытом приглашении. Параметры по умолчанию соответствуют локальному серверу. Для другого порта веб-сервера добавьте <code>-Port 8081</code>. Для другого адреса БД есть <code>-DbHost</code>. Скрипт рассчитан на локальную учебную сеть. Для удалённой БД настройте TLS и сертификаты вручную.</p>
+<p>В архиве с исходниками запустите сервер.</p>
+<pre><code class="language-powershell">go version
+go mod download
+go run ./cmd/server
+</code></pre>
+<p>Для самостоятельной сборки Windows из корня проекта выполните <code>go build -trimpath -o Cadastre.exe ./cmd/server</code>. После изменения HTML, CSS, JavaScript, миграций или OpenAPI потребуется новая сборка.</p>
+<h3>Вариант C. Готовый EXE</h3>
+<p>Распакуйте Cadastre_Windows_x64.zip, создайте базу и выполните шаг настройки из варианта B в папке EXE. Вместо команд Go выполните следующее.</p>
+<pre><code class="language-powershell">.\Cadastre.exe
+</code></pre>
+<p>Сервер работает, пока открыто окно. Остановка по Ctrl+C. Сам EXE не устанавливает PostgreSQL. Это неподписанная учебная сборка.</p>
+<h3>Настройка без скрипта</h3>
+<p>Скопируйте <code>.env.example</code> в <code>.env</code>. Укажите DATABASE_URL с фактическими реквизитами, например <code>postgresql://postgres:YOUR_PASSWORD@127.0.0.1:5432/cadastre?sslmode=disable</code>. Кодируйте специальные символы пароля в URI. Для JWT_SECRET задайте случайное значение от 32 байт. Для Compose дополнительно задайте POSTGRES_PASSWORD из букв и цифр. Сгенерировать каждое значение отдельно можно командой <code>[guid]::NewGuid().ToString('N') + [guid]::NewGuid().ToString('N')</code>.</p>
+<p>Переменные процесса имеют приоритет над .env. PORT по умолчанию 8080, BIND_HOST 127.0.0.1, MODE release или debug, JWT_TTL 2h, LOG_LEVEL info, SEED_DEMO true. Изменения читаются при старте. Не коммитьте .env и не передавайте его вместе с архивом.</p>
+<h2 id="s2">Адреса и вход</h2>
+<ul>
+<li>Сайт <a href="http://localhost:8080/">http://localhost:8080/</a></li>
+<li>Swagger UI <a href="http://localhost:8080/swagger">http://localhost:8080/swagger</a></li>
+<li>Спецификация <a href="http://localhost:8080/openapi.json">http://localhost:8080/openapi.json</a></li>
+<li>Базовый URL API <a href="http://localhost:8080/api">http://localhost:8080/api</a></li>
+</ul>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Логин</th>
+<th>Пароль</th>
+<th>Доступ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>user</td>
+<td>User123!</td>
+<td>Публичная часть зарегистрированных участков, карта, статистика и CSV</td>
+</tr>
+<tr>
+<td>registrar</td>
+<td>Registrar123!</td>
+<td>Работа с землёй, правообладателями и документами, история и выписки</td>
+</tr>
+<tr>
+<td>admin</td>
+<td>Admin123!</td>
+<td>Полный доступ, ручной архив, роли, блокировки, справочники и журнал</td>
+</tr>
+</tbody>
+</table></div>
+<p>Вход также работает по почте, например <code>registrar@example.test</code>. Выход завершает все сессии аккаунта. Для параллельного показа разных ролей откройте отдельные вкладки и войдите под разными логинами.</p>
+<h2 id="s3">Миграции и повторный запуск</h2>
+<p>При первом старте сервер под транзакционной блокировкой применяет SQL из <code>internal/database/migrations</code>. Сначала 001_schema.sql создаёт 19 основных таблиц, два представления и аудит. Затем 002_demo.sql загружает 60 участков, 18 правообладателей, справочники и аккаунты с bcrypt-хешами. Первый экран должен показать 53 действующих участка, 5 архивных и 8 действующих участков с обременением. Ещё 2 записи имеют статус черновика.</p>
+<p>Файлы не нужно запускать вручную. Таблица schema_migrations учитывает уже пройденные шаги. Для сдачи оставьте SEED_DEMO=true. При false на первом старте демонстрационный шаг помечается пропущенным и база останется без справочников и администратора. Для чистого повторного показа выберите другую пустую БД или другое имя проекта Compose, например <code>docker compose -p cadastre_exam up --build</code> после остановки предыдущего экземпляра. Старую базу удалять не нужно.</p>
+<h2 id="s4">Сценарий демонстрации</h2>
+<ol>
+<li>Войдите как user. Найдите 20-101-001-001 и откройте его на карте. Имена и документы скрыты. При общем масштабе число на карте приближает группу.</li>
+<li>Войдите как registrar. Откройте карточку 20-101-001-004. Действующее обременение блокирует разделение. Причину можно показать в карточке или через API.</li>
+<li>Для разделения выберите 20-101-001-001 площадью 1 000 м². Укажите номера 20-101-900-001 и 20-101-900-002, площади 400 и 600 м², цены 4 000 000 и 6 000 000 ₸. Нарисуйте на каждой карте свой полигон внутри серого контура, замкните щелчком по первой точке. Для проверки отказа измените 600 на 590, затем верните 600. После успеха откройте историю и связь с источником.</li>
+<li>Для объединения выберите в реестре «Объединить» и отметьте 20-101-001-002 и 20-101-001-003. Ожидаемая площадь 1 000 м². Введите 20-101-900-003, укажите новую стоимость и нарисуйте общий контур. Для результата откройте «Выписка» и «Печать / PDF».</li>
+<li>Под admin откройте журнал, выберите тип операции и сравните старое и новое состояние. Для восстановления используйте запись из ручного архива, например 20-101-001-056. Источники разделения и объединения заблокированы для восстановления.</li>
+</ol>
+<h2 id="s5">Swagger, Postman и автотесты</h2>
+<p>В Swagger откройте POST /api/auth/login, нажмите Try it out, затем Execute. Скопируйте только значение token без кавычек, нажмите Authorize и вставьте токен без префикса Bearer. После выхода или изменения роли войдите снова.</p>
+<p>В Postman импортируйте <code>postman/Cadastre.postman_collection.json</code>. У коллекции уже есть переменная baseUrl. При смене порта измените её. Выполняйте запросы внутри папки сверху вниз. Скрипт входа устанавливает token коллекции. Первые три папки проверяют роли и завершают сессии. Четвёртая записывает данные и преобразует участки 1, 2 и 3. Запускайте её только на отдельной свежей демобазе. Повторный запуск на изменённой базе даст ожидаемые конфликты.</p>
+<pre><code class="language-powershell">gofmt -l cmd internal frontend tests
+go vet ./...
+go test -count=1 -v ./...
+go build ./...
+</code></pre>
+<p>Без TEST_DATABASE_URL интеграционный тест помечается как пропущенный. Чтобы включить его, предварительно создайте отдельную тестовую базу и задайте адрес подключения. Замените YOUR_PASSWORD фактическим URL-кодированным паролем.</p>
+<pre><code class="language-powershell">$env:TEST_DATABASE_URL = 'postgresql://postgres:YOUR_PASSWORD@127.0.0.1:5432/cadastre_test?sslmode=disable'
+go test -count=1 -v ./...
+Remove-Item Env:TEST_DATABASE_URL
+</code></pre>
+<p>Пользователю нужна возможность CREATE SCHEMA. Тест создаёт временную схему, ограничивает search_path этой схемой и удаляет только её после выполнения.</p>
+<h2 id="s6">Диагностика</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Симптом</th>
+<th>Действие</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Нет конфигурации</td>
+<td>Проверьте текущую папку и точное имя .env без .txt</td>
+</tr>
+<tr>
+<td>Ошибка БД</td>
+<td>Проверьте службу PostgreSQL, порт, имя базы, пароль, кодировку UTF8 и разрешения пользователя</td>
+</tr>
+<tr>
+<td>Порт занят</td>
+<td>Остановите другой экземпляр или измените PORT и адрес в Postman</td>
+</tr>
+<tr>
+<td>Карта без улиц</td>
+<td>Проверьте доступ к tile.openstreetmap.org. Контуры и формы доступны и без подложки</td>
+</tr>
+<tr>
+<td>В реестре нет ожидаемой записи</td>
+<td>Сбросьте фильтры, проверьте статус, роль и выбранную БД</td>
+</tr>
+<tr>
+<td>Вход возвращает 401 после смены роли</td>
+<td>Это отзыв старого токена. Выполните вход повторно</td>
+</tr>
+<tr>
+<td>Обновление не проходит</td>
+<td>Проверьте активность справочников. Для временного права укажите обе даты, для остальных очистите их</td>
+</tr>
+</tbody>
+</table></div>
+<p>Материалы для команды находятся в папке docs исходного проекта. Автономный файл Technical_Description.html открывается в браузере.</p></article></main><dialog><button onclick="this.parentElement.close()">Закрыть</button><div></div></dialog><script>document.querySelectorAll("figure").forEach(f=>f.onclick=()=>{let dlg=document.querySelector("dialog");dlg.querySelector("div").replaceChildren(f.querySelector("img").cloneNode());dlg.showModal()})</script></html>

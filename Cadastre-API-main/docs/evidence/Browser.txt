@@ -1,0 +1,43 @@
+OK list
+OK card:1
+OK history:1
+OK card:1
+OK edit:1
+OK list
+OK map
+OK owners
+OK dict
+OK users
+OK audit
+OK archive
+OK list
+OK merge
+OK list
+OK card:1
+OK split:1
+OK draw / create / edit
+OK document, restriction, archive
+OK split + merge
+Swagger 34
+waiting for server to start.... done
+server started
+OK list
+OK card:1
+OK history:1
+OK card:1
+OK edit:1
+OK list
+OK map
+OK owners
+OK dict
+OK users
+OK audit
+OK archive
+OK list
+OK merge
+OK list
+OK card:1
+OK split:1
+OK owner text escaping, dictionary, blocking, pagination, card to map, PDF, logout, registration, user restrictions
+waiting for server to shut down.... done
+server stopped

@@ -1,0 +1,16 @@
+waiting for server to start.... done
+server started
+?   	cadastre/cmd/server	[no test files]
+?   	cadastre/frontend	[no test files]
+?   	cadastre/internal/config	[no test files]
+?   	cadastre/internal/database	[no test files]
+?   	cadastre/internal/dto	[no test files]
+?   	cadastre/internal/handlers	[no test files]
+?   	cadastre/internal/middleware	[no test files]
+?   	cadastre/internal/models	[no test files]
+?   	cadastre/internal/repository	[no test files]
+?   	cadastre/internal/routes	[no test files]
+ok  	cadastre/internal/services	0.003s
+ok  	cadastre/tests	0.706s
+waiting for server to shut down.... done
+server stopped

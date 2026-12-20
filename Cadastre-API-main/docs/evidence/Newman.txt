@@ -1,0 +1,198 @@
+(node:216) [DEP0176] DeprecationWarning: fs.F_OK is deprecated, use fs.constants.F_OK instead
+(Use `node --trace-deprecation ...` to show where the warning was created)
+newman
+
+Cadastre API • Satbayev University
+
+❏ 1 · user
+↳ Войти · user
+  POST http://localhost:8080/api/auth/login [200 OK, 518B, 65ms]
+  ✓  HTTP 200
+
+↳ Текущий профиль
+  GET http://localhost:8080/api/auth/me [200 OK, 325B, 2ms]
+  ✓  HTTP 200
+
+↳ Все справочники
+  GET http://localhost:8080/api/dictionaries [200 OK, 4.48kB, 5ms]
+  ✓  HTTP 200
+
+↳ Сводные показатели и распределения
+  GET http://localhost:8080/api/statistics [200 OK, 1.65kB, 11ms]
+  ✓  HTTP 200
+
+↳ Реестр и фильтры
+  GET http://localhost:8080/api/plots?region_id=1&sort=area&order=desc&size=5 [200 OK, 4.97kB, 12ms]
+  ✓  HTTP 200
+  ✓  Нет сведений владельца
+
+↳ Геометрия выборки FeatureCollection
+  GET http://localhost:8080/api/plots/geojson [200 OK, 52.69kB, 9ms]
+  ✓  HTTP 200
+
+↳ Выгрузка CSV
+  GET http://localhost:8080/api/plots/export [200 OK, 18.85kB, 9ms]
+  ✓  HTTP 200
+
+↳ Карточка с учётом роли
+  GET http://localhost:8080/api/plots/1 [200 OK, 1.15kB, 4ms]
+  ✓  HTTP 200
+
+↳ Запрет на управление аккаунтами
+  GET http://localhost:8080/api/users [403 Forbidden, 336B, 2ms]
+  ✓  HTTP 403
+
+↳ Закрытая выписка
+  GET http://localhost:8080/api/plots/1/extract [403 Forbidden, 336B, 2ms]
+  ✓  HTTP 403
+
+↳ Завершить сессию
+  POST http://localhost:8080/api/auth/logout [204 No Content, 185B, 3ms]
+  ✓  HTTP 204
+
+❏ 2 · registrar
+↳ Войти · registrar
+  POST http://localhost:8080/api/auth/login [200 OK, 533B, 48ms]
+  ✓  HTTP 200
+
+↳ История участка
+  GET http://localhost:8080/api/plots/1/history [200 OK, 1.49kB, 2ms]
+  ✓  HTTP 200
+
+↳ Полные данные для печатной выписки
+  GET http://localhost:8080/api/plots/1/extract [200 OK, 1.54kB, 7ms]
+  ✓  HTTP 200
+
+↳ Поиск правообладателей
+  GET http://localhost:8080/api/owners [200 OK, 3.18kB, 2ms]
+  ✓  HTTP 200
+
+↳ Связанные участки всех статусов
+  GET http://localhost:8080/api/owners/1/plots [200 OK, 1kB, 1ms]
+  ✓  HTTP 200
+
+↳ Документы по участку
+  GET http://localhost:8080/api/documents?plot_id=1 [200 OK, 412B, 1ms]
+  ✓  HTTP 200
+
+↳ Ограничения по участку
+  GET http://localhost:8080/api/encumbrances?plot_id=1 [200 OK, 245B, 1ms]
+  ✓  HTTP 200
+
+↳ Запрет на управление аккаунтами
+  GET http://localhost:8080/api/users [403 Forbidden, 336B, 1ms]
+  ✓  HTTP 403
+
+↳ Завершить сессию
+  POST http://localhost:8080/api/auth/logout [204 No Content, 185B, 1ms]
+  ✓  HTTP 204
+
+❏ 3 · admin
+↳ Войти · admin
+  POST http://localhost:8080/api/auth/login [200 OK, 521B, 63ms]
+  ✓  HTTP 200
+
+↳ Журнал операций
+  GET http://localhost:8080/api/audit [200 OK, 25.35kB, 3ms]
+  ✓  HTTP 200
+
+↳ Список аккаунтов
+  GET http://localhost:8080/api/users [200 OK, 654B, 1ms]
+  ✓  HTTP 200
+
+↳ Завершить сессию
+  POST http://localhost:8080/api/auth/logout [204 No Content, 185B, 1ms]
+  ✓  HTTP 204
+
+❏ 4 · Изменения на свежей демобазе
+↳ Войти · admin
+  POST http://localhost:8080/api/auth/login [200 OK, 521B, 48ms]
+  ✓  HTTP 200
+
+↳ Регистрация пользователя
+  POST http://localhost:8080/api/auth/register [201 Created, 256B, 49ms]
+  ✓  HTTP 201
+
+↳ Назначить роль и изменить блокировку
+  PATCH http://localhost:8080/api/users/4 [200 OK, 251B, 3ms]
+  ✓  HTTP 200
+
+↳ Добавить справочное значение
+  POST http://localhost:8080/api/dictionaries/regions [201 Created, 256B, 2ms]
+  ✓  HTTP 201
+
+↳ Переименовать или деактивировать значение
+  PUT http://localhost:8080/api/dictionaries/regions/7 [200 OK, 251B, 2ms]
+  ✓  HTTP 200
+
+↳ Добавить правообладателя
+  POST http://localhost:8080/api/owners [201 Created, 257B, 3ms]
+  ✓  HTTP 201
+
+↳ Изменить правообладателя
+  PUT http://localhost:8080/api/owners/19 [200 OK, 252B, 2ms]
+  ✓  HTTP 200
+
+↳ Регистрация участка или черновика
+  POST http://localhost:8080/api/plots [201 Created, 257B, 3ms]
+  ✓  HTTP 201
+
+↳ Изменение участка и границ
+  PUT http://localhost:8080/api/plots/61 [200 OK, 252B, 3ms]
+  ✓  HTTP 200
+
+↳ Смена правообладателя
+  PATCH http://localhost:8080/api/plots/61/owner [200 OK, 252B, 2ms]
+  ✓  HTTP 200
+
+↳ Новый документ
+  POST http://localhost:8080/api/documents [201 Created, 257B, 3ms]
+  ✓  HTTP 201
+
+↳ Изменить реквизиты
+  PUT http://localhost:8080/api/documents/54 [200 OK, 252B, 3ms]
+  ✓  HTTP 200
+
+↳ Добавить обременение
+  POST http://localhost:8080/api/encumbrances [201 Created, 257B, 3ms]
+  ✓  HTTP 201
+
+↳ Снять обременение
+  PATCH http://localhost:8080/api/encumbrances/10/release [200 OK, 252B, 2ms]
+  ✓  HTTP 200
+
+↳ Архивировать с причиной
+  DELETE http://localhost:8080/api/plots/61 [204 No Content, 185B, 2ms]
+  ✓  HTTP 204
+
+↳ Восстановить из ручного архива
+  POST http://localhost:8080/api/plots/61/restore [200 OK, 252B, 2ms]
+  ✓  HTTP 200
+
+↳ Разделить участок
+  POST http://localhost:8080/api/plots/1/split [201 Created, 281B, 5ms]
+  ✓  HTTP 201
+
+↳ Объединить участки
+  POST http://localhost:8080/api/plots/merge [201 Created, 278B, 3ms]
+  ✓  HTTP 201
+
+┌─────────────────────────┬──────────────────┬─────────────────┐
+│                         │         executed │          failed │
+├─────────────────────────┼──────────────────┼─────────────────┤
+│              iterations │                1 │               0 │
+├─────────────────────────┼──────────────────┼─────────────────┤
+│                requests │               42 │               0 │
+├─────────────────────────┼──────────────────┼─────────────────┤
+│            test-scripts │               42 │               0 │
+├─────────────────────────┼──────────────────┼─────────────────┤
+│      prerequest-scripts │                0 │               0 │
+├─────────────────────────┼──────────────────┼─────────────────┤
+│              assertions │               43 │               0 │
+├─────────────────────────┴──────────────────┴─────────────────┤
+│ total run duration: 879ms                                    │
+├──────────────────────────────────────────────────────────────┤
+│ total data received: 115.78kB (approx)                       │
+├──────────────────────────────────────────────────────────────┤
+│ average response time: 9ms [min: 1ms, max: 65ms, s.d.: 17ms] │
+└──────────────────────────────────────────────────────────────┘

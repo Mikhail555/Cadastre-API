@@ -1,0 +1,11 @@
+flowchart TD
+  B["Браузер • HTML, CSS, JavaScript"] -->|"HTTP / JSON"| R["Gin • маршруты"]
+  B --> M["Leaflet и Leaflet.draw"]
+  M -->|"тайлы"| O["OpenStreetMap"]
+  R --> A["Middleware • JWT, роли, логи"]
+  A --> H["Handlers • JSON и DTO"]
+  H --> S["Services • правила кадастра"]
+  S --> P["Repository • pgxpool и транзакции"]
+  P --> D[("PostgreSQL • данные и аудит")]
+  C["Viper • конфигурация"] --> R
+  C --> P

@@ -1,0 +1,32 @@
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: cadastre
+      POSTGRES_USER: cadastre
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U cadastre -d cadastre"]
+      interval: 3s
+      timeout: 5s
+      retries: 20
+  api:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: "postgresql://cadastre:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}@db:5432/cadastre?sslmode=disable"
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET in .env}
+      JWT_TTL: ${JWT_TTL:-2h}
+      PORT: "8080"
+      BIND_HOST: 0.0.0.0
+      MODE: ${MODE:-release}
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+      SEED_DEMO: ${SEED_DEMO:-true}
+    ports:
+      - "127.0.0.1:${PORT:-8080}:8080"
+volumes:
+  pgdata: {}
